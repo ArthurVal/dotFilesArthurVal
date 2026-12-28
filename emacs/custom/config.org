@@ -778,7 +778,9 @@ to execute quickly using Magit's command panel system.
   (use-package magit
     :ensure t
     :commands magit-status
-    :bind (("C-x g" . magit-status)))
+    :bind (("C-x g" . magit-status))
+    :config
+    (add-hook 'magit-status-sections-hook #'magit-insert-worktrees t))
 #+end_src
 
 *** Rainbow Delimiters
