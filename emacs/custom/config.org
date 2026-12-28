@@ -724,7 +724,7 @@ its commands directly.
     :bind-keymap
     ("C-c p" . projectile-command-map)
     :bind (:map projectile-command-map
-                ("C-S-f" . projectile-find-file-all))
+                ("C-F" . projectile-find-file-all))
     :init
     ;; FIX:
     (defalias 'projectile-global-mode 'projectile-mode)
