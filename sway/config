@@ -20,7 +20,7 @@ set $term alacritty
 
 # Any windows whith an app_id containg $floating_window_name will be floating
 set $floating_window_name "__floating"
-for_window [app_id=$floating_window_name] floating enable, border none, opacity 0.8
+for_window [app_id="$floating_window_name"] floating enable, border none, opacity 0.8
 
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
@@ -32,7 +32,7 @@ set $menu exec $term --class=$floating_window_name -e \
     bash -c \
     ' \
     compgen -c \
-    | ag -v fzf \
+    | grep -v fzf \
     | sort -u \
     | fzf --layout=reverse \
     | xargs -r swaymsg -t command exec \
@@ -55,7 +55,7 @@ output * bg $HOME/dotFilesArthurVal/i3/Wallpaper/all/1920x1080/cool.jpg fill
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
 ### Screenshots
-set $grimshot $HOME/dotFilesArthurVal/sway/scripts/grimshot.sh
+set $grimshot grimshot
 
 bindsym Print exec $grimshot --notify save screen
 bindsym Ctrl+Print exec $grimshot --notify copy screen
@@ -63,13 +63,13 @@ bindsym Shift+Print exec $grimshot --notify save area
 bindsym Ctrl+Shift+Print exec $grimshot --notify copy area
 
 ### Idle configuration
-set $lock_screen '$HOME/dotFilesArthurVal/sway/scripts/do_lock.sh'
+set $lock_screen $HOME/dotFilesArthurVal/sway/scripts/do_lock.sh
 
 exec swayidle -w \
          timeout 300 $lock_screen \
          timeout 600 'swaymsg "output * dpms off"' \
          resume 'swaymsg "output * dpms on"' \
-         before-sleep 'swaylock -f -c 000000'
+         before-sleep $lock_screen
 
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
@@ -135,7 +135,7 @@ floating_modifier $mod normal
 # Reload the configuration file
 bindsym $mod+Shift+c reload
 
-mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit-i3" {
+mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit" {
         bindsym l exec $lock_screen, mode "default"
         bindsym s exec $lock_screen && systemctl suspend, mode "default"
         bindsym h exec $lock_screen && systemctl hibernate, mode "default"
@@ -146,7 +146,7 @@ mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit-i3" {
         bindsym Escape mode "default"
 }
 
-bindsym $mod+Shift+e mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit-i3"
+bindsym $mod+Shift+e mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit"
 
 #
 # Moving around:
@@ -275,26 +275,4 @@ bar {
     swaybar_command waybar
 }
 
-# bar {
-#     position top
-#     separator_symbol ' | '
-
-#     swaybar_command swaybar
-#     # status_command python3 ~/dotFilesArthurVal/sway/scripts/pystatusbar.py
-
-#     colors {
-#         statusline #bd93f9
-#         focused_statusline #ff79c6
-
-#         background #282a36
-#         focused_background #44475a
-        
-#         separator #9afcb3
-#         focused_separator #50fa7b
-
-#         focused_workspace #bd93f9 #5a5e77 #ff79c6
-#     }
-# }
-
 include /etc/sway/config.d/*
-
