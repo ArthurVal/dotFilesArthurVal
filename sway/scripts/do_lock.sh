@@ -1,16 +1,26 @@
-#! /bin/sh
+#!/bin/sh
+set -eu
 
-# Take a screenshot of the desktop and apply a gaussian blur to create
-# an image to use for the lock screen.
+RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
+WORK_DIR="${RUNTIME_DIR}/sway-lock"
+mkdir -p "$WORK_DIR"
+chmod 700 "$WORK_DIR"
 
-DIR=/tmp
-NAME=sway_lock_img
+TMP_SCREENSHOT="${WORK_DIR}/raw.png"
+BKG_IMG="${WORK_DIR}/blurred.png"
 
-TMP_SCREENSHOT=${DIR}/${NAME}_tmp.png
-BKG_IMG=${DIR}/${NAME}.png
+cleanup() {
+    rm -f "$TMP_SCREENSHOT"
+}
+trap cleanup EXIT HUP INT TERM
 
-grim ${TMP_SCREENSHOT}
-ffmpeg -i ${TMP_SCREENSHOT} -filter_complex "gblur=sigma=50" ${BKG_IMG} -y
-rm ${TMP_SCREENSHOT}
-
-swaylock -f -k -i "${BKG_IMG}"
+if grim "$TMP_SCREENSHOT" && \
+   ffmpeg -loglevel error \
+          -y \
+          -i "$TMP_SCREENSHOT" \
+          -vf "gblur=sigma=50" "$BKG_IMG"; \
+then
+    swaylock -f -k -i "$BKG_IMG"
+else
+    swaylock -f -k -c 1e1f29
+fi
