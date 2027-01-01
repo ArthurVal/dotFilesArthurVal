@@ -126,3 +126,5 @@ for file in ${CONFIG_FILE_DIR}/common/*; do
 done
 
 unset CONFIG_FILE_DIR
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

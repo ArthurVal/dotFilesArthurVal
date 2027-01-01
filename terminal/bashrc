@@ -107,3 +107,5 @@ if [ -f ~/.bash_aliases ]; then
 fi
 
 unset CONFIG_FILE_DIR
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

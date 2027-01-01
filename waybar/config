@@ -64,7 +64,9 @@
     // "interface": "wlp2s0", // (Optional) To force the use of this interface
     "format-wifi": " {signalStrength}%",
     "format-ethernet": "{ifname}: {ipaddr}/{cidr}",
-    "format-disconnected": "Disconnected"
+    "format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "alacritty -e nmtui"
   },
 
 	"pulseaudio": {
