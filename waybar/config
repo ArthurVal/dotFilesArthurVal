@@ -6,12 +6,12 @@
 
 	"modules-left": [
 		"sway/workspaces",
-		"sway/mode",
+		"sway/mode"
 	],
 	"modules-center": [
 		"clock#1",
 		"clock#2",
-		"clock#3",
+		"clock#3"
 	],
 	"modules-right": [
 		"pulseaudio",
@@ -20,7 +20,7 @@
 		"battery",
 		"disk",
 		"network",
-		"tray",
+		"tray"
 	],
 
 	"sway/workspaces": {
@@ -55,8 +55,6 @@
     },
     "actions":  {
       "on-click-right": "mode",
-      "on-scroll-up": "tz_up",
-      "on-scroll-down": "tz_down",
       "on-scroll-up": "shift_up",
       "on-scroll-down": "shift_down"
     }
@@ -81,7 +79,7 @@
 			]
 		},
 		"scroll-step": 5,
-		"on-click": "pavucontrol",
+		"on-click": "pavucontrol"
 	},
 
 	"memory": {
