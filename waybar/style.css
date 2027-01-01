@@ -52,17 +52,21 @@ window#waybar {
 #pulseaudio {
     color: #268bd2;
 }
+
 #memory {
-    color: #2aa198;
+    color: @cyan;
 }
+
 #cpu {
-    color: #6c71c4;
+    color: @purple;
 }
+
 #battery {
-    color: #859900;
+    color: @yellow;
 }
+
 #disk {
-    color: #b58900;
+    color: @orange;
 }
 
 #clock,
