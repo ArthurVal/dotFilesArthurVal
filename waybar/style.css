@@ -44,11 +44,11 @@ window#waybar {
 }
 
 #network {
-  color: @green
+  color: @green;
 }
 
 #network.disconnected {
-  color: @red
+  color: @red;
 }
 
 #pulseaudio {
