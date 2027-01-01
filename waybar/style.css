@@ -1,8 +1,8 @@
 @import url("./colors/dracula.css");
 
 * {
-	  font-size: 15px;
-	  font-family: monospace;
+    font-size: 15px;
+    font-family: monospace;
 }
 
 window#waybar {
@@ -22,49 +22,47 @@ window#waybar {
 #battery,
 #disk,
 #tray {
-	background: @background-darker;
+    background: @background-darker;
 }
 
 #workspaces button {
-	padding: 0 2px;
-	color: @foreground;
+    padding: 0 2px;
+    color: @foreground;
 }
 #workspaces button.focused {
-  background-image: linear-gradient(0deg, @purple, @selection);
-	/* color: #268bd2; */
+    background-image: linear-gradient(0deg, @purple, @selection);
+    /* color: #268bd2; */
 }
 #workspaces button:hover {
-	box-shadow: inherit;
-	text-shadow: inherit;
-}
-#workspaces button:hover {
-	background: #1a1a1a;
-	border: #1a1a1a;
-	padding: 0 3px;
+    box-shadow: inherit;
+    text-shadow: inherit;
+    background: #1a1a1a;
+    border: #1a1a1a;
+    padding: 0 3px;
 }
 
 #network {
-  color: @green;
+    color: @green;
 }
 
 #network.disconnected {
-  color: @red;
+    color: @red;
 }
 
 #pulseaudio {
-	color: #268bd2;
+    color: #268bd2;
 }
 #memory {
-	color: #2aa198;
+    color: #2aa198;
 }
 #cpu {
-	color: #6c71c4;
+    color: #6c71c4;
 }
 #battery {
-	color: #859900;
+    color: #859900;
 }
 #disk {
-	color: #b58900;
+    color: #b58900;
 }
 
 #clock,
@@ -74,5 +72,5 @@ window#waybar {
 #cpu,
 #battery,
 #disk {
-	padding: 0 10px;
+    padding: 0 10px;
 }
